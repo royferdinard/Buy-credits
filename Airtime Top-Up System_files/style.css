@@ -1,0 +1,48 @@
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Arial', sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    border: none;
+    border-radius: 25px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #ffa500, #ff6b6b);
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+header {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+}
+
+footer {
+    margin-top: auto;
+}
+
+.container-fluid {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+#result {
+    font-size: 1.2rem;
+    font-weight: bold;
+}

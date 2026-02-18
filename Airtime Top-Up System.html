@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtime Top-Up System</title>
+    <link href="./Airtime Top-Up System_files/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./Airtime Top-Up System_files/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="text-center py-5 bg-primary text-white">
+            <h1>Airtime Top-Up Service</h1>
+            <p>Top up airtime for Safaricom, Airtel, and Telkom</p>
+        </header>
+        <main class="py-5">
+            <div id="dashboard" class="text-center">
+                <h2>Service Dashboard</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-primary w-100" onclick="selectService(&#39;airtime&#39;)">Buy Airtime</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-success w-100" onclick="selectService(&#39;data&#39;)">Buy Data</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-info w-100" onclick="selectService(&#39;sms&#39;)">Buy SMS</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-warning w-100" onclick="selectService(&#39;bonga&#39;)">Buy Bonga Points</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-danger w-100" onclick="selectService(&#39;minutes&#39;)">Buy Minutes</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-secondary w-100" onclick="selectService(&#39;tubonge&#39;)">Buy Tubonge</button>
+                    </div>
+                </div>
+            </div>
+            <div id="purchase-form" class="d-none">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-success text-white">
+                                <h3 id="service-title">Purchase</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary mb-3" onclick="backToDashboard()">Back to Dashboard</button>
+                                <form id="topup-form">
+                                    <div class="mb-3">
+                                        <label for="network" class="form-label">Network</label>
+                                        <select class="form-select" id="network" required="">
+                                            <option value="">Choose...</option>
+                                            <option value="safaricom">Safaricom</option>
+                                            <option value="airtel">Airtel</option>
+                                            <option value="telkom">Telkom</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" placeholder="e.g., 0712345678" required="">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="amount" class="form-label">Amount (KES)</label>
+                                        <input type="number" class="form-control" id="amount" min="10" max="10000" placeholder="e.g., 100" required="">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="payment-method" class="form-label">Payment Method</label>
+                                        <select class="form-select" id="payment-method" required="">
+                                            <option value="">Choose...</option>
+                                            <option value="bank">Bank</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel-money">Airtel Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pin" class="form-label">PIN</label>
+                                        <input type="password" class="form-control" id="pin" placeholder="Enter your PIN" required="">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Top Up</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="result" class="mt-4 text-center"></div>
+        </main>
+        <footer class="text-center py-3 bg-dark text-white">
+            <p>© 2026 Airtime Service. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="./Airtime Top-Up System_files/bootstrap.bundle.min.js.download"></script></body></html>

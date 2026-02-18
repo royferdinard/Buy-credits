@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtime Top-Up System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css\style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="text-center py-5 bg-primary text-white">
+            <h1>Airtime Top-Up Service</h1>
+            <p>Top up airtime for Safaricom, Airtel, and Telkom</p>
+        </header>
+        <main class="py-5">
+            <div id="dashboard" class="text-center">
+                <h2>Service Dashboard</h2>
+                <div class="row justify-content-center">
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-primary w-100" onclick="selectService('airtime')">Buy Airtime</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-success w-100" onclick="selectService('data')">Buy Data</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-info w-100" onclick="selectService('sms')">Buy SMS</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-warning w-100" onclick="selectService('bonga')">Buy Bonga Points</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-danger w-100" onclick="selectService('minutes')">Buy Minutes</button>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <button class="btn btn-secondary w-100" onclick="selectService('tubonge')">Buy Tubonge</button>
+                    </div>
+                </div>
+            </div>
+            <div id="purchase-airtime">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-primary text-white">
+                                <h3>Buy Airtime</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary mb-3" onclick="backToDashboard()">Back to Dashboard</button>
+                                <form id="airtime-form">
+                                    <div class="mb-3">
+                                        <label for="network-airtime" class="form-label">Network</label>
+                                        <select class="form-select" id="network-airtime" required>
+                                            <option value="">Choose...</option>
+                                            <option value="safaricom">Safaricom</option>
+                                            <option value="airtel">Airtel</option>
+                                            <option value="telkom">Telkom</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone-airtime" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone-airtime" placeholder="e.g., 0712345678" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="amount-airtime" class="form-label">Amount (KES)</label>
+                                        <input type="number" class="form-control" id="amount-airtime" min="10" max="10000" placeholder="e.g., 100" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="payment-airtime" class="form-label">Payment Method</label>
+                                        <select class="form-select" id="payment-airtime" required>
+                                            <option value="">Choose...</option>
+                                            <option value="bank">Bank</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel-money">Airtel Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pin-airtime" class="form-label">PIN</label>
+                                        <input type="password" class="form-control" id="pin-airtime" placeholder="Enter your PIN" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Buy Airtime</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="purchase-data">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-success text-white">
+                                <h3>Buy Data</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary mb-3" onclick="backToDashboard()">Back to Dashboard</button>
+                                <form id="data-form">
+                                    <div class="mb-3">
+                                        <label for="network-data" class="form-label">Network</label>
+                                        <select class="form-select" id="network-data" required>
+                                            <option value="">Choose...</option>
+                                            <option value="safaricom">Safaricom</option>
+                                            <option value="airtel">Airtel</option>
+                                            <option value="telkom">Telkom</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone-data" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone-data" placeholder="e.g., 0712345678" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bundle-data" class="form-label">Select Data Bundle</label>
+                                        <select class="form-select" id="bundle-data" onchange="setAmountFromBundle('data')" required>
+                                            <option value="">Choose...</option>
+                                            <option value="100">1GB Data - 100 KES</option>
+                                            <option value="500">5GB Data - 500 KES</option>
+                                            <option value="1000">10GB Data - 1000 KES</option>
+                                            <option value="2000">20GB Data - 2000 KES</option>
+                                        </select>
+                                        <input type="hidden" id="amount-data">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="payment-data" class="form-label">Payment Method</label>
+                                        <select class="form-select" id="payment-data" required>
+                                            <option value="">Choose...</option>
+                                            <option value="bank">Bank</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel-money">Airtel Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pin-data" class="form-label">PIN</label>
+                                        <input type="password" class="form-control" id="pin-data" placeholder="Enter your PIN" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100">Buy Data</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="purchase-sms">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-info text-white">
+                                <h3>Buy SMS</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary mb-3" onclick="backToDashboard()">Back to Dashboard</button>
+                                <form id="sms-form">
+                                    <div class="mb-3">
+                                        <label for="network-sms" class="form-label">Network</label>
+                                        <select class="form-select" id="network-sms" required>
+                                            <option value="">Choose...</option>
+                                            <option value="safaricom">Safaricom</option>
+                                            <option value="airtel">Airtel</option>
+                                            <option value="telkom">Telkom</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone-sms" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone-sms" placeholder="e.g., 0712345678" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bundle-sms" class="form-label">Select SMS Bundle</label>
+                                        <select class="form-select" id="bundle-sms" onchange="setAmountFromBundle('sms')" required>
+                                            <option value="">Choose...</option>
+                                            <option value="50">100 SMS - 50 KES</option>
+                                            <option value="200">500 SMS - 200 KES</option>
+                                            <option value="500">1000 SMS - 500 KES</option>
+                                        </select>
+                                        <input type="hidden" id="amount-sms">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="payment-sms" class="form-label">Payment Method</label>
+                                        <select class="form-select" id="payment-sms" required>
+                                            <option value="">Choose...</option>
+                                            <option value="bank">Bank</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel-money">Airtel Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pin-sms" class="form-label">PIN</label>
+                                        <input type="password" class="form-control" id="pin-sms" placeholder="Enter your PIN" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-info w-100">Buy SMS</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="purchase-bonga">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-warning text-white">
+                                <h3>Buy Bonga Points</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary mb-3" onclick="backToDashboard()">Back to Dashboard</button>
+                                <form id="bonga-form">
+                                    <div class="mb-3">
+                                        <label for="network-bonga" class="form-label">Network</label>
+                                        <select class="form-select" id="network-bonga" required>
+                                            <option value="">Choose...</option>
+                                            <option value="safaricom">Safaricom</option>
+                                            <option value="airtel">Airtel</option>
+                                            <option value="telkom">Telkom</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone-bonga" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone-bonga" placeholder="e.g., 0712345678" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bundle-bonga" class="form-label">Select Bonga Bundle</label>
+                                        <select class="form-select" id="bundle-bonga" onchange="setAmountFromBundle('bonga')" required>
+                                            <option value="">Choose...</option>
+                                            <option value="100">100 Bonga Points - 100 KES</option>
+                                            <option value="500">500 Bonga Points - 500 KES</option>
+                                            <option value="1000">1000 Bonga Points - 1000 KES</option>
+                                        </select>
+                                        <input type="hidden" id="amount-bonga">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="payment-bonga" class="form-label">Payment Method</label>
+                                        <select class="form-select" id="payment-bonga" required>
+                                            <option value="">Choose...</option>
+                                            <option value="bank">Bank</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel-money">Airtel Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pin-bonga" class="form-label">PIN</label>
+                                        <input type="password" class="form-control" id="pin-bonga" placeholder="Enter your PIN" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-warning w-100">Buy Bonga Points</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="purchase-minutes">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-danger text-white">
+                                <h3>Buy Minutes</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary mb-3" onclick="backToDashboard()">Back to Dashboard</button>
+                                <form id="minutes-form">
+                                    <div class="mb-3">
+                                        <label for="network-minutes" class="form-label">Network</label>
+                                        <select class="form-select" id="network-minutes" required>
+                                            <option value="">Choose...</option>
+                                            <option value="safaricom">Safaricom</option>
+                                            <option value="airtel">Airtel</option>
+                                            <option value="telkom">Telkom</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone-minutes" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone-minutes" placeholder="e.g., 0712345678" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bundle-minutes" class="form-label">Select Minutes Bundle</label>
+                                        <select class="form-select" id="bundle-minutes" onchange="setAmountFromBundle('minutes')" required>
+                                            <option value="">Choose...</option>
+                                            <option value="100">100 Minutes - 100 KES</option>
+                                            <option value="300">300 Minutes - 300 KES</option>
+                                            <option value="500">500 Minutes - 500 KES</option>
+                                        </select>
+                                        <input type="hidden" id="amount-minutes">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="payment-minutes" class="form-label">Payment Method</label>
+                                        <select class="form-select" id="payment-minutes" required>
+                                            <option value="">Choose...</option>
+                                            <option value="bank">Bank</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel-money">Airtel Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pin-minutes" class="form-label">PIN</label>
+                                        <input type="password" class="form-control" id="pin-minutes" placeholder="Enter your PIN" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-danger w-100">Buy Minutes</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="purchase-tubonge">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="card shadow-lg">
+                            <div class="card-header bg-secondary text-white">
+                                <h3>Buy Tubonge</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-secondary mb-3" onclick="backToDashboard()">Back to Dashboard</button>
+                                <form id="tubonge-form">
+                                    <div class="mb-3">
+                                        <label for="network-tubonge" class="form-label">Network</label>
+                                        <select class="form-select" id="network-tubonge" required>
+                                            <option value="">Choose...</option>
+                                            <option value="safaricom">Safaricom</option>
+                                            <option value="airtel">Airtel</option>
+                                            <option value="telkom">Telkom</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone-tubonge" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone-tubonge" placeholder="e.g., 0712345678" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bundle-tubonge" class="form-label">Select Tubonge Bundle</label>
+                                        <select class="form-select" id="bundle-tubonge" onchange="setAmountFromBundle('tubonge')" required>
+                                            <option value="">Choose...</option>
+                                            <option value="300">Tubonge Bundle 1 - 300 KES</option>
+                                            <option value="500">Tubonge Bundle 2 - 500 KES</option>
+                                            <option value="1000">Tubonge Bundle 3 - 1000 KES</option>
+                                        </select>
+                                        <input type="hidden" id="amount-tubonge">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="payment-tubonge" class="form-label">Payment Method</label>
+                                        <select class="form-select" id="payment-tubonge" required>
+                                            <option value="">Choose...</option>
+                                            <option value="bank">Bank</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel-money">Airtel Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="pin-tubonge" class="form-label">PIN</label>
+                                        <input type="password" class="form-control" id="pin-tubonge" placeholder="Enter your PIN" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-secondary w-100">Buy Tubonge</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="result" class="mt-4 text-center"></div>
+        </main>
+        <footer class="text-center py-3 bg-dark text-white">
+            <p>&copy; 2026 Airtime Service. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
